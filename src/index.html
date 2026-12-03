@@ -1,0 +1,78 @@
+<!doctype html>
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculando Janelas</title>
+    <link rel="stylesheet" href="./index.css" />
+  </head>
+  <body>
+
+    <div class="detalhe">
+      <img src="./background.jpg" alt="background" />
+    </div>
+
+    <div class="formulario">
+      <h1> Cálculo do IMC </h1>
+      <span name="calculando"> 00 </span>
+      <input type="number" name="massa" placeholder="Massa (kg)" />
+      <input type="number" name="altura" placeholder="Altura (m)" />
+      <button onclick="Calcular()"> Calcular </button>
+      <h1> Calculo Celsius -> fahrenheit</h1>
+      <span name="transformado"> </span>
+      <input type="number" name="temperatura" placeholder="Temperatura" />
+      <button onclick="TransformarCelsius()"> Transformar para Celsius </button>
+      <button onclick="TransformarFahrenheit()"> Transformar para Fahrenheit </button>
+      <h1> Conversao de centimetros -> polegadas </h1>
+      <input type="number" name="centimetros" placeholder="cm" />
+      <input type="number" name="polegadas" placeholder="in" />
+
+    </div>
+    <script>
+      const entradaMassa = document.querySelector("[name=massa]");
+      const entradaAltura = document.querySelector("[name=altura]");
+      const saidaCalculo = document.querySelector("[name=calculando]");
+
+      function Calcular() {
+        const valorMassa = parseFloat(entradaMassa.value);
+        const valorAltura = parseFloat(entradaAltura.value);
+        const resultado = valorMassa / (valorAltura * valorAltura);
+        if(resultado)
+        saidaCalculo.innerHTML = resultado
+      }
+
+      const entradaTemperatura = document.querySelector("[name=temperatura]");
+      const saidaTransformado = document.querySelector("[name=transformado]");
+
+      function TransformarFahrenheit() {
+      const valorTemperatura = parseFloat(entradaTemperatura.value);
+      if (valorTemperatura) {
+        const resultado = (valorTemperatura * (9/5) )+ 32
+        saidaTransformado.innerHTML = resultado + " °F"
+      }
+
+      }
+
+      function TransformarCelsius() {
+        const valorTemperatura = parseFloat(entradaTemperatura.value);
+        if (valorTemperatura) {
+          const resultado = (valorTemperatura - 32) * (5/9)
+          saidaTransformado.innerHTML = resultado + " °C"
+      }
+    }
+
+    const entradaCentrimetros = document.querySelector("[name=centimetros]");
+    const entradaPolegadas = document.querySelector("[name=polegadas]");
+
+    entradaCentrimetros.addEventListener("input", function() {
+      const valorCentrimetro = parseFloat(entradaCentrimetros.value);
+      entradaPolegadas.value = valorCentrimetro / 2.54;
+    })
+
+    entradaPolegadas.addEventListener("input", function() {
+      const valorPolegadas = parseFloat(entradaPolegadas.value);
+      entradaCentrimetros.value = valorPolegadas * 2.54;
+    })
+    </script>
+  </body>
+</html>
